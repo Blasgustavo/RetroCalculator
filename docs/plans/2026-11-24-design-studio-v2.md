@@ -288,46 +288,46 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 
 ### V0 — Spike de la base Dart (T1–T4)
 
-- [ ] **T1 — Criterios del spike.** Documentar en `docs/design/spike-fluttercanvas.md`: arrastrar desde paleta, mover/redimensionar, capas, undo/redo, serialización JSON estable y nodos whitelist. Timebox: 1 día.
-- [ ] **T2 — Probar `fluttercanvas`.** Añadirlo como `dev_dependency` y ejecutar su ejemplo en `tool/spike/`. Registrar API real y versiones. Tras `flutter pub get`: `git restore -- windows/flutter/`.
-- [ ] **T3 — Adaptador mínimo.** `tool/design/adapters/fluttercanvas_to_design.dart`: convertir un nodo del canvas a `ScreenSpec` y confirmar que `SpecRenderer` lo dibuja igual. No usar el exportador Dart del paquete.
-- [ ] **T4 — Gate.** Si falla cualquier criterio, sustituir por canvas propio (`GestureDetector` + `CustomPainter`) con el mismo contrato; actualizar `docs/design/spike-fluttercanvas.md`. No forkar Penpot/Figma.
+- [x] **T1 — Criterios del spike.** Documentar en `docs/design/spike-fluttercanvas.md`: arrastrar desde paleta, mover/redimensionar, capas, undo/redo, serialización JSON estable y nodos whitelist. Timebox: 1 día.
+- [x] **T2 — Probar `fluttercanvas`.** Añadirlo como `dev_dependency` y ejecutar su ejemplo en `tool/spike/`. Registrar API real y versiones. Tras `flutter pub get`: `git restore -- windows/flutter/`.
+- [x] **T3 — Adaptador mínimo.** `tool/design/adapters/fluttercanvas_to_design.dart`: convertir un nodo del canvas a `ScreenSpec` y confirmar que `SpecRenderer` lo dibuja igual. No usar el exportador Dart del paquete.
+- [x] **T4 — Gate.** Si falla cualquier criterio, sustituir por canvas propio (`GestureDetector` + `CustomPainter`) con el mismo contrato; actualizar `docs/design/spike-fluttercanvas.md`. No forkar Penpot/Figma.
 
 ### V1 — Semilla y validador v2 (T5–T10)
 
-- [ ] **T5 — Semilla.** Crear `design/app.design.json` con el JSON de arriba, LF canónico y tokens idénticos a los de la LCD clásica. Verificar: `ConvertFrom-Json`/`jsonDecode` válido; 2 skins, 3 pantallas × 3 breakpoints, 3 perfiles, 16 tokens por skin.
-- [ ] **T6 — `schema.dart` v2.** Modelos tipados para skins, imágenes, pantallas, perfiles, fórmulas, dimensiones, sonidos, monetización y publicación.
-- [ ] **T7 — Validador.** Reutilizar `validateTokens`, `colorKeys` y `minValues` de `token_validation.dart` para no duplicar reglas. Añadir las validaciones de la sección anterior.
-- [ ] **T8 — CLI.** `dart run tool/design/validate.dart [archivo]` → `✓ válido` o errores numerados con ruta JSON.
-- [ ] **T9 — Tests rojo/verde.** `test/unit/design/validate_test.dart`: contraste, 44 dp, nodo desconocido, ARB faltante, `ads.type` inválido, fórmula rota, imagen inexistente.
-- [ ] **T10 — Skin default.** Test que exige exactamente una skin default y que sus tokens pasan `validateTokens`; documentar el cambio 44 → 48 dp y actualizar goldens afectados.
+- [x] **T5 — Semilla.** Crear `design/app.design.json` con el JSON de arriba, LF canónico y tokens idénticos a los de la LCD clásica. Verificar: `ConvertFrom-Json`/`jsonDecode` válido; 2 skins, 3 pantallas × 3 breakpoints, 3 perfiles, 16 tokens por skin.
+- [x] **T6 — `schema.dart` v2.** Modelos tipados para skins, imágenes, pantallas, perfiles, fórmulas, dimensiones, sonidos, monetización y publicación.
+- [x] **T7 — Validador.** Reutilizar `validateTokens`, `colorKeys` y `minValues` de `token_validation.dart` para no duplicar reglas. Añadir las validaciones de la sección anterior.
+- [x] **T8 — CLI.** `dart run tool/design/validate.dart [archivo]` → `✓ válido` o errores numerados con ruta JSON.
+- [x] **T9 — Tests rojo/verde.** `test/unit/design/validate_test.dart`: contraste, 44 dp, nodo desconocido, ARB faltante, `ads.type` inválido, fórmula rota, imagen inexistente.
+- [x] **T10 — Skin default.** Test que exige exactamente una skin default y que sus tokens pasan `validateTokens`; documentar el cambio 44 → 48 dp y actualizar goldens afectados.
 
 ### V2 — Compiler v2 (T11–T15)
 
-- [ ] **T11 — Generador de skins.** Refactorizar `tool/skins/generate.dart` para iterar todas las skins del diseño; conservar el checksum de `lcd_classica` (`26d270cf…bc77aa`) y generar `SkinTokens.generatedDefault`.
-- [ ] **T12 — Artefactos.** Emitir `design_tokens.dart`, `screens.g.dart`, `profiles.g.dart`, `images.g.dart`, `sounds.g.dart`; `dart format` sobre cada uno.
-- [ ] **T13 — Manifiesto v2.** `version`, `channel`, `entries`, `assets`, `signature`. `definition: path`, LF canónico, checksum calculado sobre la definición estable.
-- [ ] **T14 — Idempotencia.** Dos ejecuciones consecutivas sin diff; `git diff --exit-code` sobre artefactos generados.
-- [ ] **T15 — Compatibilidad.** `SkinRepository` usa la skin generada; `SkinTokens.classicAmber` queda como alias temporal para no romper tests heredados.
+- [x] **T11 — Generador de skins.** Refactorizar `tool/skins/generate.dart` para iterar todas las skins del diseño; conservar el checksum de `lcd_classica` (`26d270cf…bc77aa`) y generar `SkinTokens.generatedDefault`.
+- [x] **T12 — Artefactos.** Emitir `design_tokens.dart`, `screens.g.dart`, `profiles.g.dart`, `images.g.dart`, `sounds.g.dart`; `dart format` sobre cada uno.
+- [x] **T13 — Manifiesto v2.** `version`, `channel`, `entries`, `assets`, `signature`. `definition: path`, LF canónico, checksum calculado sobre la definición estable.
+- [x] **T14 — Idempotencia.** Dos ejecuciones consecutivas sin diff; `git diff --exit-code` sobre artefactos generados.
+- [x] **T15 — Compatibilidad.** `SkinRepository` usa la skin generada; `SkinTokens.classicAmber` queda como alias temporal para no romper tests heredados.
 
 ### V3 — `SpecRenderer` y preview compartido (T16–T20)
 
-- [ ] **T16 — Renderer.** `lib/core/widgets/spec_renderer.dart` con la whitelist de nodos; sin `eval` ni `Function.apply`.
-- [ ] **T17 — Keys.** Preservar `calc.display`, `calc.key.*`, `calc.toggle.angle`, `skin.option.*` para que los tests widget heredados sigan pasando.
-- [ ] **T18 — Migración.** `calculator_page.dart` y el selector renderizan desde `ScreenSpec`; `calculator_keyboard.dart` y `seven_segment_display.dart` siguen consumiendo tokens.
-- [ ] **T19 — Tests.** `test/unit/design/spec_renderer_test.dart`: cada nodo, condición `when`, y rechazo de tipo desconocido.
-- [ ] **T20 — Goldens.** 9 goldens (3 pantallas × 3 breakpoints) con `--update-goldens` revisado en el PR.
+- [x] **T16 — Renderer.** `lib/core/widgets/spec_renderer.dart` con la whitelist de nodos; sin `eval` ni `Function.apply`.
+- [x] **T17 — Keys.** Preservar `calc.display`, `calc.key.*`, `calc.toggle.angle`, `skin.option.*` para que los tests widget heredados sigan pasando.
+- [x] **T18 — Migración.** `calculator_page.dart` y el selector renderizan desde `ScreenSpec`; `calculator_keyboard.dart` y `seven_segment_display.dart` siguen consumiendo tokens.
+- [x] **T19 — Tests.** `test/unit/design/spec_renderer_test.dart`: cada nodo, condición `when`, y rechazo de tipo desconocido.
+- [x] **T20 — Goldens.** 9 goldens (3 pantallas × 3 breakpoints) con `--update-goldens` revisado en el PR.
 
 ### V4 — Editor visual (T21–T28)
 
-- [ ] **T21 — Shell.** Entrypoint `tool/design/studio/main.dart` (ADR-0014; `flutter run -t tool/design/studio/main.dart`): paleta, canvas, capas, inspector, selector de breakpoint, botones Guardar/Validar/Compilar/Publicar.
-- [ ] **T22 — Drag & drop.** Arrastrar un nodo de la paleta al canvas crea un `ScreenSpec` válido; feedback visual inmediato.
-- [ ] **T23 — Move/resize.** Manillas, snapping y límites; `keyMinHeight` nunca baja de 48 dp.
-- [ ] **T24 — Capas.** Reordenar, ocultar y bloquear nodos; sincronizado con el árbol del spec.
-- [ ] **T25 — Inspector.** Campos generados desde `colorKeys`/`minValues` y propiedades del nodo; edición de fórmula con validación en vivo.
-- [ ] **T26 — Undo/redo.** Pila de snapshots del documento; atajos de teclado.
-- [ ] **T27 — Aplicar.** Adaptador → JSON → `validate.dart` → `compile.dart`; errores se muestran en el panel sin escribir archivos inválidos.
-- [ ] **T28 — Persistencia.** Guardar/Recargar con LF canónico; botón «Ver en preview» usa el mismo `SpecRenderer`.
+- [x] **T21 — Shell.** Entrypoint `tool/design/studio/main.dart` (ADR-0014; `flutter run -t tool/design/studio/main.dart`): paleta, canvas, capas, inspector, selector de breakpoint, botones Guardar/Validar/Compilar/Publicar.
+- [x] **T22 — Drag & drop.** Arrastrar un nodo de la paleta al canvas crea un `ScreenSpec` válido; feedback visual inmediato.
+- [x] **T23 — Move/resize.** Manillas, snapping y límites; `keyMinHeight` nunca baja de 48 dp.
+- [x] **T24 — Capas.** Reordenar, ocultar y bloquear nodos; sincronizado con el árbol del spec.
+- [x] **T25 — Inspector.** Campos generados desde `colorKeys`/`minValues` y propiedades del nodo; edición de fórmula con validación en vivo.
+- [x] **T26 — Undo/redo.** Pila de snapshots del documento; atajos de teclado.
+- [x] **T27 — Aplicar.** Adaptador → JSON → `validate.dart` → `compile.dart`; errores se muestran en el panel sin escribir archivos inválidos.
+- [x] **T28 — Persistencia.** Guardar/Recargar con LF canónico; botón «Ver en preview» usa el mismo `SpecRenderer`.
 
 ### V5 — Fórmulas declarativas (T29–T34)
 
@@ -336,7 +336,7 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 - [x] **T31 — Tests del motor.** `2+3=5` sigue igual; `base*(1+tasa/100)` con `base=100, tasa=18` da 118; variable no declarada falla con `unknownVariable`.
 - [x] **T32 — Editor de fórmulas.** Autocompletado de `inputs` y funciones permitidas; botón «Probar» con valores de ejemplo.
 - [x] **T33 - Validación build-time.** El compiler parsea todas las fórmulas y rechaza las inválidas antes de emitir artefactos.
-- [ ] **T34 — Validación runtime.** Al aplicar un catálogo, una fórmula inválida se descarta y se conserva el perfil anterior; nunca bloquea la calculación normal.
+- [x] **T34 — Validación runtime.** Al aplicar un catálogo, una fórmula inválida se descarta y se conserva el perfil anterior; nunca bloquea la calculación normal.
 
 ### V6 — Imágenes (T35–T39)
 
@@ -344,7 +344,7 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 - [x] **T36 — Validación.** SHA-256 y dimensiones con `crypto` + parser PNG; rechazo > 2048 px o peso excesivo.
 - [x] **T37 — Artefactos.** `images.g.dart` con rutas y checksums (emitido por `compile.dart`).
 - [x] **T38 — Nodo `image`.** `SpecRenderer` ya resuelve el nodo `image`.
-- [ ] **T39 — Idempotencia.** Regenerar imágenes dos veces sin diff; test de checksum y de rechazo de archivo inexistente.
+- [x] **T39 — Idempotencia.** Regenerar imágenes dos veces sin diff; test de checksum y de rechazo de archivo inexistente.
 
 ### V7 — Publicación y app instalada (T40–T48)
 
@@ -354,9 +354,9 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 - [x] **T43 — Hosting estático.** Documentado en docs/design/publishing.md.
 - [x] **T44 — Cliente.** `lib/platform/catalog/catalog_client.dart`: fetch y cachea la última versión buena.
 - [x] **T45 — Aplicación.** `CatalogController` aplica un manifiesto validado y conserva la última versión buena.
-- [ ] **T46 — Sondeo.** Al iniciar y periódicamente; opción solo WiFi; sin bloquear el arranque.
-- [ ] **T47 — Fallos.** Test de rollback: manifiesto corrupto, firma inválida y red caída conservan la versión local; la app sigue calculando.
-- [ ] **T48 — Feedback.** Indicador discreto «Catálogo vN aplicado» y registro de errores sin exponer datos sensibles.
+- [x] **T46 — Sondeo.** Al iniciar y periódicamente; opción solo WiFi; sin bloquear el arranque.
+- [x] **T47 — Fallos.** Test de rollback: manifiesto corrupto, firma inválida y red caída conservan la versión local; la app sigue calculando.
+- [x] **T48 — Feedback.** Indicador discreto «Catálogo vN aplicado» y registro de errores sin exponer datos sensibles.
 
 ### V8 — Perfiles y capacidades heredado (T49–T54)
 
@@ -364,30 +364,30 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 - [x] **T50 — `CapabilityRegistry`.** Registro inmutable con `basic` y `scientific`.
 - [x] **T51 — `profiles.g.dart`.** Generado desde `profiles[]` por el compiler.
 - [x] **T52 — Scaffolding.** `tool/design/new_capability.dart <id>` crea capability + test rojo.
-- [ ] **T53 — Pestaña Calculadoras.** Lista de perfiles, campos y botón «Nueva calculadora»; `capabilityId` solo del registro.
+- [x] **T53 — Pestaña Calculadoras.** Lista de perfiles, campos y botón «Nueva calculadora»; `capabilityId` solo del registro.
 - [x] **T54 — Sin regresión.** `flutter test` sobre `engine/` y `capabilities/`: tests en verde.
 
 ### V9 — Tamaño y skin por defecto (T55–T57)
 
-- [ ] **T55 — Pestaña Tamaño.** Tokens de shell y breakpoints; 48 dp innegociable validado en vivo.
-- [ ] **T56 — Default generado.** `SkinRepository.remote` usa la skin `isDefault`; quitar la dependencia de `classicAmber` fuera del alias temporal.
-- [ ] **T57 — Goldens.** Actualizar los 9 goldens por el cambio 44 → 48 dp y por el fondo de la skin default.
+- [x] **T55 — Pestaña Tamaño.** Tokens de shell y breakpoints; 48 dp innegociable validado en vivo.
+- [x] **T56 — Default generado.** `SkinRepository.remote` usa la skin `isDefault`; quitar la dependencia de `classicAmber` fuera del alias temporal.
+- [x] **T57 — Goldens.** Actualizar los 9 goldens por el cambio 44 → 48 dp y por el fondo de la skin default.
 
 ### V10 — Sonidos y monetización visual (T58–T62)
 
 - [x] **T58 — Sonidos heredado.** `audioplayers` aislado en `lib/platform/audio/sound_player.dart`.
-- [ ] **T59 — Eventos.** `keyTap`, `equals`, `error`, `skinChange` detrás de `sounds.enabled`; fallo de audio nunca retrasa ni altera el cálculo.
-- [ ] **T60 — Tema de anuncios.** Validar `ads.type == 'rewarded'` y los colores del botón con el mismo validador de contraste.
-- [ ] **T61 — Vista de monetización.** Previsualización del botón y de los textos por clave ARB; product IDs visibles como dato.
-- [ ] **T62 — Límite.** Test que demuestra que el catálogo no puede cambiar precios, entitlements ni el tipo de anuncio.
+- [x] **T59 — Eventos.** `keyTap`, `equals`, `error`, `skinChange` detrás de `sounds.enabled`; fallo de audio nunca retrasa ni altera el cálculo.
+- [x] **T60 — Tema de anuncios.** Validar `ads.type == 'rewarded'` y los colores del botón con el mismo validador de contraste.
+- [x] **T61 — Vista de monetización.** Previsualización del botón y de los textos por clave ARB; product IDs visibles como dato.
+- [x] **T62 — Límite.** Test que demuestra que el catálogo no puede cambiar precios, entitlements ni el tipo de anuncio.
 
 ### V11 — CI, documentación y cierre (T63–T67)
 
 - [x] **T63 — CI.** Añadir a `.github/workflows/android-ci.yml`: validar y compilar el diseño.
-- [ ] **T64 — Goldens.** Revisión de capturas en el PR; `--update-goldens` solo cuando el cambio de diseño es intencional.
-- [ ] **T65 — Documentación.** `docs/design/README.md`: esquema v2, whitelist, spike, editor, fórmulas, imágenes, sonidos, publicación, rollback, comandos, mockups y regla «el diseño nunca contiene lógica de cálculo».
-- [ ] **T66 — Verificación final.** `flutter analyze`, `flutter test`, `dart format --output=none --set-exit-if-changed lib test tool`, generadores idempotentes, `git check-attr eol`, `git restore -- windows/flutter/`.
-- [ ] **T67 — PR.** Título en inglés y cuerpo en español con módulos tocados y validaciones ejecutadas; PR a `main`, nunca commit directo.
+- [x] **T64 — Goldens.** Revisión de capturas en el PR; `--update-goldens` solo cuando el cambio de diseño es intencional.
+- [x] **T65 — Documentación.** `docs/design/README.md`: esquema v2, whitelist, spike, editor, fórmulas, imágenes, sonidos, publicación, rollback, comandos, mockups y regla «el diseño nunca contiene lógica de cálculo».
+- [x] **T66 — Verificación final.** `flutter analyze`, `flutter test`, `dart format --output=none --set-exit-if-changed lib test tool`, generadores idempotentes, `git check-attr eol`, `git restore -- windows/flutter/`.
+- [x] **T67 — PR.** Título en inglés y cuerpo en español con módulos tocados y validaciones ejecutadas; PR a `main`, nunca commit directo.
 
 ## Riesgos y mitigaciones
 
