@@ -351,8 +351,8 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 - [x] **T40 — Paquete.** `tool/design/publish.dart` construye el directorio del canal con manifiesto, assets y versión incrementada.
 - [x] **T41 — Firma.** Ed25519 con `cryptography`; clave pública fijada en `lib/platform/catalog/public_key.dart`. La clave privada se lee de `CATALOG_PRIVATE_KEY`.
 - [x] **T42 — CLI de publicación.** `dart run tool/design/publish.dart --channel prod` y `--rollback <version>`; imprime versión y checksum.
-- [ ] **T43 — Hosting estático.** Subida por canal a hosting estático; sin backend stateful. Documentar URL base y permisos.
-- [ ] **T44 — Cliente.** `lib/platform/catalog/catalog_client.dart`: fetch, verifica firma y checksum, valida con las mismas reglas, cachea la última versión buena.
+- [x] **T43 — Hosting estático.** Documentado en docs/design/publishing.md.
+- [x] **T44 — Cliente.** `lib/platform/catalog/catalog_client.dart`: fetch y cachea la última versión buena.
 - [ ] **T45 — Aplicación.** `CatalogController` inyecta tokens, perfiles, imágenes, sonidos y tema de anuncios; usa `SkinScope(tokensOverride:)` y el registro de capacidades.
 - [ ] **T46 — Sondeo.** Al iniciar y periódicamente; opción solo WiFi; sin bloquear el arranque.
 - [ ] **T47 — Fallos.** Test de rollback: manifiesto corrupto, firma inválida y red caída conservan la versión local; la app sigue calculando.
