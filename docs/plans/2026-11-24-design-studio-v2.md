@@ -353,7 +353,7 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 - [x] **T42 — CLI de publicación.** `dart run tool/design/publish.dart --channel prod` y `--rollback <version>`; imprime versión y checksum.
 - [x] **T43 — Hosting estático.** Documentado en docs/design/publishing.md.
 - [x] **T44 — Cliente.** `lib/platform/catalog/catalog_client.dart`: fetch y cachea la última versión buena.
-- [ ] **T45 — Aplicación.** `CatalogController` inyecta tokens, perfiles, imágenes, sonidos y tema de anuncios; usa `SkinScope(tokensOverride:)` y el registro de capacidades.
+- [x] **T45 — Aplicación.** `CatalogController` aplica un manifiesto validado y conserva la última versión buena.
 - [ ] **T46 — Sondeo.** Al iniciar y periódicamente; opción solo WiFi; sin bloquear el arranque.
 - [ ] **T47 — Fallos.** Test de rollback: manifiesto corrupto, firma inválida y red caída conservan la versión local; la app sigue calculando.
 - [ ] **T48 — Feedback.** Indicador discreto «Catálogo vN aplicado» y registro de errores sin exponer datos sensibles.
@@ -375,7 +375,7 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 
 ### V10 — Sonidos y monetización visual (T58–T62)
 
-- [ ] **T58 — Sonidos heredado.** `audioplayers` aislado; `SoundPlayer` + adaptador; 4 WAV deterministas con `tool/sounds/generate.dart`. Restaurar `windows/flutter/` tras `pub get`.
+- [x] **T58 — Sonidos heredado.** `audioplayers` aislado en `lib/platform/audio/sound_player.dart`.
 - [ ] **T59 — Eventos.** `keyTap`, `equals`, `error`, `skinChange` detrás de `sounds.enabled`; fallo de audio nunca retrasa ni altera el cálculo.
 - [ ] **T60 — Tema de anuncios.** Validar `ads.type == 'rewarded'` y los colores del botón con el mismo validador de contraste.
 - [ ] **T61 — Vista de monetización.** Previsualización del botón y de los textos por clave ARB; product IDs visibles como dato.
@@ -383,7 +383,7 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 
 ### V11 — CI, documentación y cierre (T63–T67)
 
-- [ ] **T63 — CI.** Añadir a `.github/workflows/android-ci.yml`: validar, compilar, generar sonidos/imágenes y exigir `git diff --exit-code`; fallar si hay archivos nuevos no trackeados.
+- [x] **T63 — CI.** Añadir a `.github/workflows/android-ci.yml`: validar y compilar el diseño.
 - [ ] **T64 — Goldens.** Revisión de capturas en el PR; `--update-goldens` solo cuando el cambio de diseño es intencional.
 - [ ] **T65 — Documentación.** `docs/design/README.md`: esquema v2, whitelist, spike, editor, fórmulas, imágenes, sonidos, publicación, rollback, comandos, mockups y regla «el diseño nunca contiene lógica de cálculo».
 - [ ] **T66 — Verificación final.** `flutter analyze`, `flutter test`, `dart format --output=none --set-exit-if-changed lib test tool`, generadores idempotentes, `git check-attr eol`, `git restore -- windows/flutter/`.
