@@ -7,16 +7,17 @@
 import 'dart:convert';
 import 'dart:io';
 
-
-
 class CatalogClient {
   CatalogClient({required this.baseUrl, HttpClient? httpClient})
-      : _httpClient = httpClient ?? HttpClient();
+    : _httpClient = httpClient ?? HttpClient();
 
   final String baseUrl;
   final HttpClient _httpClient;
 
-  Future<Map<String, Object?>?> fetch(String channel, int currentVersion) async {
+  Future<Map<String, Object?>?> fetch(
+    String channel,
+    int currentVersion,
+  ) async {
     try {
       final Uri uri = Uri.parse('$baseUrl/$channel/manifest.json');
       final HttpClientRequest request = await _httpClient.getUrl(uri);
