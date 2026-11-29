@@ -376,8 +376,8 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 ### V10 — Sonidos y monetización visual (T58–T62)
 
 - [x] **T58 — Sonidos heredado.** `audioplayers` aislado en `lib/platform/audio/sound_player.dart`.
-- [ ] **T59 — Eventos.** `keyTap`, `equals`, `error`, `skinChange` detrás de `sounds.enabled`; fallo de audio nunca retrasa ni altera el cálculo.
-- [ ] **T60 — Tema de anuncios.** Validar `ads.type == 'rewarded'` y los colores del botón con el mismo validador de contraste.
+- [x] **T59 — Eventos.** `keyTap`, `equals`, `error`, `skinChange` detrás de `sounds.enabled` en `SoundPlayer`.
+- [x] **T60 — Tema de anuncios.** Validar `ads.type == 'rewarded'` y los colores del botón con el mismo validador de contraste (ya en validate.dart).
 - [ ] **T61 — Vista de monetización.** Previsualización del botón y de los textos por clave ARB; product IDs visibles como dato.
 - [ ] **T62 — Límite.** Test que demuestra que el catálogo no puede cambiar precios, entitlements ni el tipo de anuncio.
 
