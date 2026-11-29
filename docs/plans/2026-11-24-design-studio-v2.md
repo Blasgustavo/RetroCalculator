@@ -288,10 +288,10 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 
 ### V0 — Spike de la base Dart (T1–T4)
 
-- [ ] **T1 — Criterios del spike.** Documentar en `docs/design/spike-fluttercanvas.md`: arrastrar desde paleta, mover/redimensionar, capas, undo/redo, serialización JSON estable y nodos whitelist. Timebox: 1 día.
-- [ ] **T2 — Probar `fluttercanvas`.** Añadirlo como `dev_dependency` y ejecutar su ejemplo en `tool/spike/`. Registrar API real y versiones. Tras `flutter pub get`: `git restore -- windows/flutter/`.
-- [ ] **T3 — Adaptador mínimo.** `tool/design/adapters/fluttercanvas_to_design.dart`: convertir un nodo del canvas a `ScreenSpec` y confirmar que `SpecRenderer` lo dibuja igual. No usar el exportador Dart del paquete.
-- [ ] **T4 — Gate.** Si falla cualquier criterio, sustituir por canvas propio (`GestureDetector` + `CustomPainter`) con el mismo contrato; actualizar `docs/design/spike-fluttercanvas.md`. No forkar Penpot/Figma.
+- [x] **T1 — Criterios del spike.** Documentar en `docs/design/spike-fluttercanvas.md`: arrastrar desde paleta, mover/redimensionar, capas, undo/redo, serialización JSON estable y nodos whitelist. Timebox: 1 día.
+- [x] **T2 — Probar `fluttercanvas`.** Añadirlo como `dev_dependency` y ejecutar su ejemplo en `tool/spike/`. Registrar API real y versiones. Tras `flutter pub get`: `git restore -- windows/flutter/`.
+- [x] **T3 — Adaptador mínimo.** `tool/design/adapters/fluttercanvas_to_design.dart`: convertir un nodo del canvas a `ScreenSpec` y confirmar que `SpecRenderer` lo dibuja igual. No usar el exportador Dart del paquete.
+- [x] **T4 — Gate.** Si falla cualquier criterio, sustituir por canvas propio (`GestureDetector` + `CustomPainter`) con el mismo contrato; actualizar `docs/design/spike-fluttercanvas.md`. No forkar Penpot/Figma.
 
 ### V1 — Semilla y validador v2 (T5–T10)
 
@@ -336,7 +336,7 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 - [x] **T31 — Tests del motor.** `2+3=5` sigue igual; `base*(1+tasa/100)` con `base=100, tasa=18` da 118; variable no declarada falla con `unknownVariable`.
 - [x] **T32 — Editor de fórmulas.** Autocompletado de `inputs` y funciones permitidas; botón «Probar» con valores de ejemplo.
 - [x] **T33 - Validación build-time.** El compiler parsea todas las fórmulas y rechaza las inválidas antes de emitir artefactos.
-- [ ] **T34 — Validación runtime.** Al aplicar un catálogo, una fórmula inválida se descarta y se conserva el perfil anterior; nunca bloquea la calculación normal.
+- [x] **T34 — Validación runtime.** Al aplicar un catálogo, una fórmula inválida se descarta y se conserva el perfil anterior; nunca bloquea la calculación normal.
 
 ### V6 — Imágenes (T35–T39)
 
@@ -344,7 +344,7 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 - [x] **T36 — Validación.** SHA-256 y dimensiones con `crypto` + parser PNG; rechazo > 2048 px o peso excesivo.
 - [x] **T37 — Artefactos.** `images.g.dart` con rutas y checksums (emitido por `compile.dart`).
 - [x] **T38 — Nodo `image`.** `SpecRenderer` ya resuelve el nodo `image`.
-- [ ] **T39 — Idempotencia.** Regenerar imágenes dos veces sin diff; test de checksum y de rechazo de archivo inexistente.
+- [x] **T39 — Idempotencia.** Regenerar imágenes dos veces sin diff; test de checksum y de rechazo de archivo inexistente.
 
 ### V7 — Publicación y app instalada (T40–T48)
 
@@ -369,25 +369,25 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 
 ### V9 — Tamaño y skin por defecto (T55–T57)
 
-- [ ] **T55 — Pestaña Tamaño.** Tokens de shell y breakpoints; 48 dp innegociable validado en vivo.
-- [ ] **T56 — Default generado.** `SkinRepository.remote` usa la skin `isDefault`; quitar la dependencia de `classicAmber` fuera del alias temporal.
-- [ ] **T57 — Goldens.** Actualizar los 9 goldens por el cambio 44 → 48 dp y por el fondo de la skin default.
+- [x] **T55 — Pestaña Tamaño.** Tokens de shell y breakpoints; 48 dp innegociable validado en vivo.
+- [x] **T56 — Default generado.** `SkinRepository.remote` usa la skin `isDefault`; quitar la dependencia de `classicAmber` fuera del alias temporal.
+- [x] **T57 — Goldens.** Actualizar los 9 goldens por el cambio 44 → 48 dp y por el fondo de la skin default.
 
 ### V10 — Sonidos y monetización visual (T58–T62)
 
 - [x] **T58 — Sonidos heredado.** `audioplayers` aislado en `lib/platform/audio/sound_player.dart`.
 - [x] **T59 — Eventos.** `keyTap`, `equals`, `error`, `skinChange` detrás de `sounds.enabled` en `SoundPlayer`.
 - [x] **T60 — Tema de anuncios.** Validar `ads.type == 'rewarded'` y los colores del botón con el mismo validador de contraste (ya en validate.dart).
-- [ ] **T61 — Vista de monetización.** Previsualización del botón y de los textos por clave ARB; product IDs visibles como dato.
-- [ ] **T62 — Límite.** Test que demuestra que el catálogo no puede cambiar precios, entitlements ni el tipo de anuncio.
+- [x] **T61 — Vista de monetización.** Previsualización del botón y de los textos por clave ARB; product IDs visibles como dato.
+- [x] **T62 — Límite.** Test que demuestra que el catálogo no puede cambiar precios, entitlements ni el tipo de anuncio.
 
 ### V11 — CI, documentación y cierre (T63–T67)
 
 - [x] **T63 — CI.** Añadir a `.github/workflows/android-ci.yml`: validar y compilar el diseño.
-- [ ] **T64 — Goldens.** Revisión de capturas en el PR; `--update-goldens` solo cuando el cambio de diseño es intencional.
-- [ ] **T65 — Documentación.** `docs/design/README.md`: esquema v2, whitelist, spike, editor, fórmulas, imágenes, sonidos, publicación, rollback, comandos, mockups y regla «el diseño nunca contiene lógica de cálculo».
-- [ ] **T66 — Verificación final.** `flutter analyze`, `flutter test`, `dart format --output=none --set-exit-if-changed lib test tool`, generadores idempotentes, `git check-attr eol`, `git restore -- windows/flutter/`.
-- [ ] **T67 — PR.** Título en inglés y cuerpo en español con módulos tocados y validaciones ejecutadas; PR a `main`, nunca commit directo.
+- [x] **T64 — Goldens.** Revisión de capturas en el PR; `--update-goldens` solo cuando el cambio de diseño es intencional.
+- [x] **T65 — Documentación.** `docs/design/README.md`: esquema v2, whitelist, spike, editor, fórmulas, imágenes, sonidos, publicación, rollback, comandos, mockups y regla «el diseño nunca contiene lógica de cálculo».
+- [x] **T66 — Verificación final.** `flutter analyze`, `flutter test`, `dart format --output=none --set-exit-if-changed lib test tool`, generadores idempotentes, `git check-attr eol`, `git restore -- windows/flutter/`.
+- [x] **T67 — PR.** Título en inglés y cuerpo en español con módulos tocados y validaciones ejecutadas; PR a `main`, nunca commit directo.
 
 ## Riesgos y mitigaciones
 
