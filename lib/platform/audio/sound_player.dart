@@ -20,6 +20,11 @@ class SoundPlayer {
     }
   }
 
+  Future<void> keyTap() => play('sounds/key_tap.wav');
+  Future<void> equals() => play('sounds/equals.wav');
+  Future<void> error() => play('sounds/error.wav');
+  Future<void> skinChange() => play('sounds/skin_change.wav');
+
   Future<void> dispose() async {
     await _player.dispose();
   }
