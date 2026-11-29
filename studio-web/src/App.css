@@ -1,9 +1,55 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #1e1e1e; color: #e0e0e0; }
+
 .studio { display: flex; flex-direction: column; height: 100vh; }
-.toolbar { display: flex; gap: 8px; padding: 8px 16px; border-bottom: 1px solid #ccc; align-items: center; }
-.toolbar .title { font-weight: bold; margin-right: 16px; }
+
+.toolbar {
+  display: flex; align-items: center; gap: 4px; padding: 8px 12px;
+  background: #252526; border-bottom: 1px solid #3c3c3c;
+}
+.toolbar .title { font-weight: 600; font-size: 14px; margin-right: 16px; color: #fff; }
+.toolbar button {
+  background: #3c3c3c; color: #e0e0e0; border: 1px solid #555;
+  padding: 4px 12px; border-radius: 4px; cursor: pointer; font-size: 12px;
+}
+.toolbar button:hover { background: #505050; }
+
 .body { display: flex; flex: 1; overflow: hidden; }
-.palette, .inspector { width: 240px; padding: 16px; overflow: auto; }
-.palette { border-right: 1px solid #ccc; }
-.inspector { border-left: 1px solid #ccc; }
-.canvas-area { flex: 1; display: flex; align-items: center; justify-content: center; background: #f5f5f5; overflow: hidden; }
-.component { padding: 8px; margin: 4px 0; border: 1px solid #90a4ae; border-radius: 4px; cursor: grab; background: #eceff1; }
+
+.panel {
+  display: flex; flex-direction: column; background: #252526;
+  border-right: 1px solid #3c3c3c; width: 260px;
+}
+.panel.right { border-right: none; border-left: 1px solid #3c3c3c; }
+.panel-header {
+  padding: 10px 12px; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.5px; color: #999;
+  border-bottom: 1px solid #3c3c3c;
+}
+.panel-content { flex: 1; padding: 12px; overflow: auto; }
+
+.canvas-area {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  background: #1e1e1e; overflow: hidden; position: relative;
+}
+.canvas-area::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(#333 1px, transparent 1px);
+  background-size: 20px 20px; pointer-events: none;
+}
+
+.component {
+  padding: 8px 12px; margin: 4px 0; border: 1px solid #444;
+  border-radius: 4px; cursor: grab; background: #2d2d2d;
+  font-size: 13px; display: flex; align-items: center; gap: 8px;
+}
+.component:hover { background: #3a3a3a; border-color: #666; }
+.component::before { content: '□'; color: #888; }
+
+.inspector-field { margin-bottom: 12px; }
+.inspector-field label { display: block; font-size: 11px; color: #999; margin-bottom: 4px; }
+.inspector-field input {
+  width: 100%; padding: 6px 8px; background: #3c3c3c; border: 1px solid #555;
+  border-radius: 4px; color: #e0e0e0; font-size: 13px;
+}
+.inspector-field input:focus { outline: none; border-color: #007acc; }
