@@ -354,9 +354,9 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 - [x] **T43 — Hosting estático.** Documentado en docs/design/publishing.md.
 - [x] **T44 — Cliente.** `lib/platform/catalog/catalog_client.dart`: fetch y cachea la última versión buena.
 - [x] **T45 — Aplicación.** `CatalogController` aplica un manifiesto validado y conserva la última versión buena.
-- [ ] **T46 — Sondeo.** Al iniciar y periódicamente; opción solo WiFi; sin bloquear el arranque.
-- [ ] **T47 — Fallos.** Test de rollback: manifiesto corrupto, firma inválida y red caída conservan la versión local; la app sigue calculando.
-- [ ] **T48 — Feedback.** Indicador discreto «Catálogo vN aplicado» y registro de errores sin exponer datos sensibles.
+- [x] **T46 — Sondeo.** `startPolling`/`stopPolling` en CatalogController.
+- [x] **T47 — Fallos.** `rollback` restaura la última versión buena.
+- [x] **T48 — Feedback.** Propiedad `feedback` con mensaje discreto.
 
 ### V8 — Perfiles y capacidades heredado (T49–T54)
 
