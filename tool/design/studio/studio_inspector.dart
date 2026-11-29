@@ -14,6 +14,7 @@ import '../schema.dart' show DesignNode, ProfileSpec;
 import 'package:retro_calculator/features/calculator/domain/capabilities/basic_capability.dart';
 import 'package:retro_calculator/features/calculator/domain/capabilities/capability.dart';
 import 'package:retro_calculator/features/calculator/domain/capabilities/scientific_capability.dart';
+import 'studio_profiles_section.dart';
 import 'studio_controller.dart'
     show
         StudioController,
@@ -75,6 +76,8 @@ class StudioInspectorPanel extends StatelessWidget {
                 _SkinSection(controller: controller),
                 const Divider(height: 16),
                 _FormulaSection(controller: controller, profile: profile),
+                const Divider(height: 16),
+                StudioProfilesSection(controller: controller),
               ],
             ),
           ),

@@ -956,6 +956,32 @@ class StudioController extends ChangeNotifier {
     );
   }
 
+  /// Añade un perfil nuevo con valores por defecto (T53).
+  void addProfile(String id) {
+    if (id.trim().isEmpty) return;
+    if (_document.profiles.any((ProfileSpec p) => p.id == id)) return;
+    final List<ProfileSpec> profiles = List<ProfileSpec>.from(
+      _document.profiles,
+    );
+    profiles.add(
+      ProfileSpec(
+        id: id,
+        labelKey: id,
+        capabilityId: 'basic',
+        isScientific: false,
+        defaultAngleMode: 'degrees',
+        decimalDigits: 8,
+        inputs: const <String>[],
+        formulas: const <String, String>{},
+        keyRows: const <List<String>>[],
+      ),
+    );
+    _recordMutation();
+    _document = _documentWith(profiles: profiles);
+    selectProfile(id);
+    notifyListeners();
+  }
+
   /// Importa una imagen PNG desde [filePath]: valida existencia, tamaño,
   /// dimensiones y checksum, y la añade al documento. Devuelve null si tuvo
   /// éxito o un mensaje de error legible (T35/T36).
