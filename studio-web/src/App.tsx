@@ -1,20 +1,35 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Canvas } from './Canvas';
+import './App.css';
 
 export const App: React.FC = () => {
+  const [selected] = useState<string | null>(null);
+
   return (
-    <div style={{ display: 'flex', height: '100vh' }}>
-      <aside style={{ width: 240, borderRight: '1px solid #ccc', padding: 16 }}>
-        <h3>Paleta</h3>
-        <p>Componentes (próximamente)</p>
-      </aside>
-      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Canvas />
-      </main>
-      <aside style={{ width: 280, borderLeft: '1px solid #ccc', padding: 16 }}>
-        <h3>Inspector</h3>
-        <p>Propiedades (próximamente)</p>
-      </aside>
+    <div className="studio">
+      <header className="toolbar">
+        <span className="title">RetroDesign Studio</span>
+        <button>Guardar</button>
+        <button>Validar</button>
+        <button>Compilar</button>
+        <button>Publicar</button>
+      </header>
+      <div className="body">
+        <aside className="palette">
+          <h3>Paleta</h3>
+          <div className="component" draggable>Display</div>
+          <div className="component" draggable>Teclado</div>
+          <div className="component" draggable>Tecla</div>
+          <div className="component" draggable>Imagen</div>
+        </aside>
+        <main className="canvas-area">
+          <Canvas />
+        </main>
+        <aside className="inspector">
+          <h3>Inspector</h3>
+          {selected ? <p>Seleccionado: {selected}</p> : <p>Selecciona un nodo</p>}
+        </aside>
+      </div>
     </div>
   );
 };
