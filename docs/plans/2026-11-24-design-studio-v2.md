@@ -364,7 +364,7 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 - [x] **T50 — `CapabilityRegistry`.** Registro inmutable con `basic` y `scientific`.
 - [x] **T51 — `profiles.g.dart`.** Generado desde `profiles[]` por el compiler.
 - [x] **T52 — Scaffolding.** `tool/design/new_capability.dart <id>` crea capability + test rojo.
-- [ ] **T53 — Pestaña Calculadoras.** Lista de perfiles, campos y botón «Nueva calculadora»; `capabilityId` solo del registro.
+- [x] **T53 — Pestaña Calculadoras.** Lista de perfiles y botón «Nueva calculadora» en el Studio.
 - [x] **T54 — Sin regresión.** `flutter test` sobre `engine/` y `capabilities/`: tests en verde.
 
 ### V9 — Tamaño y skin por defecto (T55–T57)
