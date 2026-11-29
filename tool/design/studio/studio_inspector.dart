@@ -369,28 +369,59 @@ class _TokenFieldState extends State<_TokenField> {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      key: Key('studio.inspector.token.${widget.tokenKey}'),
-      controller: _text,
-      focusNode: _focus,
-      enabled: widget.skinId != null,
-      keyboardType: widget.numeric ? TextInputType.number : TextInputType.text,
-      decoration: InputDecoration(
-        labelText: widget.tokenKey,
-        errorText: widget.error.isEmpty ? null : widget.error,
-        isDense: true,
-        border: const OutlineInputBorder(),
-      ),
-      onChanged: (String value) {
-        if (widget.skinId != null) {
-          widget.controller.setSkinToken(
-            widget.skinId!,
-            widget.tokenKey,
-            value,
-          );
-        }
-      },
+    final bool isColor = colorKeys.contains(widget.tokenKey);
+    final Color? swatchColor = isColor && widget.value is String
+        ? _parseColor(widget.value as String)
+        : null;
+    return Row(
+      children: <Widget>[
+        if (isColor)
+          Container(
+            key: Key('studio.inspector.tokenSwatch.${widget.tokenKey}'),
+            width: 24,
+            height: 24,
+            margin: const EdgeInsets.only(right: 8),
+            decoration: BoxDecoration(
+              color: swatchColor ?? Colors.transparent,
+              border: Border.all(color: const Color(0xFF90A4AE)),
+              borderRadius: BorderRadius.circular(4),
+            ),
+          ),
+        Expanded(
+          child: TextField(
+            key: Key('studio.inspector.token.${widget.tokenKey}'),
+            controller: _text,
+            focusNode: _focus,
+            enabled: widget.skinId != null,
+            keyboardType: widget.numeric
+                ? TextInputType.number
+                : TextInputType.text,
+            decoration: InputDecoration(
+              labelText: widget.tokenKey,
+              errorText: widget.error.isEmpty ? null : widget.error,
+              isDense: true,
+              border: const OutlineInputBorder(),
+            ),
+            onChanged: (String value) {
+              if (widget.skinId != null) {
+                widget.controller.setSkinToken(
+                  widget.skinId!,
+                  widget.tokenKey,
+                  value,
+                );
+              }
+            },
+          ),
+        ),
+      ],
     );
+  }
+
+  Color? _parseColor(String hex) {
+    if (!hexColorPattern.hasMatch(hex)) return null;
+    final String cleaned = hex.replaceAll('#', '');
+    if (cleaned.length != 6) return null;
+    return Color(int.parse('FF$cleaned', radix: 16));
   }
 }
 
