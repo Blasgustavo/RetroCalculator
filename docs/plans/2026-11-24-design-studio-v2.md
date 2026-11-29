@@ -295,39 +295,39 @@ Orden de ejecución: **V0 → V1 → V2 → V3 → V4 → V5 → V6 → V7 → V
 
 ### V1 — Semilla y validador v2 (T5–T10)
 
-- [ ] **T5 — Semilla.** Crear `design/app.design.json` con el JSON de arriba, LF canónico y tokens idénticos a los de la LCD clásica. Verificar: `ConvertFrom-Json`/`jsonDecode` válido; 2 skins, 3 pantallas × 3 breakpoints, 3 perfiles, 16 tokens por skin.
-- [ ] **T6 — `schema.dart` v2.** Modelos tipados para skins, imágenes, pantallas, perfiles, fórmulas, dimensiones, sonidos, monetización y publicación.
-- [ ] **T7 — Validador.** Reutilizar `validateTokens`, `colorKeys` y `minValues` de `token_validation.dart` para no duplicar reglas. Añadir las validaciones de la sección anterior.
-- [ ] **T8 — CLI.** `dart run tool/design/validate.dart [archivo]` → `✓ válido` o errores numerados con ruta JSON.
-- [ ] **T9 — Tests rojo/verde.** `test/unit/design/validate_test.dart`: contraste, 44 dp, nodo desconocido, ARB faltante, `ads.type` inválido, fórmula rota, imagen inexistente.
-- [ ] **T10 — Skin default.** Test que exige exactamente una skin default y que sus tokens pasan `validateTokens`; documentar el cambio 44 → 48 dp y actualizar goldens afectados.
+- [x] **T5 — Semilla.** Crear `design/app.design.json` con el JSON de arriba, LF canónico y tokens idénticos a los de la LCD clásica. Verificar: `ConvertFrom-Json`/`jsonDecode` válido; 2 skins, 3 pantallas × 3 breakpoints, 3 perfiles, 16 tokens por skin.
+- [x] **T6 — `schema.dart` v2.** Modelos tipados para skins, imágenes, pantallas, perfiles, fórmulas, dimensiones, sonidos, monetización y publicación.
+- [x] **T7 — Validador.** Reutilizar `validateTokens`, `colorKeys` y `minValues` de `token_validation.dart` para no duplicar reglas. Añadir las validaciones de la sección anterior.
+- [x] **T8 — CLI.** `dart run tool/design/validate.dart [archivo]` → `✓ válido` o errores numerados con ruta JSON.
+- [x] **T9 — Tests rojo/verde.** `test/unit/design/validate_test.dart`: contraste, 44 dp, nodo desconocido, ARB faltante, `ads.type` inválido, fórmula rota, imagen inexistente.
+- [x] **T10 — Skin default.** Test que exige exactamente una skin default y que sus tokens pasan `validateTokens`; documentar el cambio 44 → 48 dp y actualizar goldens afectados.
 
 ### V2 — Compiler v2 (T11–T15)
 
-- [ ] **T11 — Generador de skins.** Refactorizar `tool/skins/generate.dart` para iterar todas las skins del diseño; conservar el checksum de `lcd_classica` (`26d270cf…bc77aa`) y generar `SkinTokens.generatedDefault`.
-- [ ] **T12 — Artefactos.** Emitir `design_tokens.dart`, `screens.g.dart`, `profiles.g.dart`, `images.g.dart`, `sounds.g.dart`; `dart format` sobre cada uno.
-- [ ] **T13 — Manifiesto v2.** `version`, `channel`, `entries`, `assets`, `signature`. `definition: path`, LF canónico, checksum calculado sobre la definición estable.
-- [ ] **T14 — Idempotencia.** Dos ejecuciones consecutivas sin diff; `git diff --exit-code` sobre artefactos generados.
-- [ ] **T15 — Compatibilidad.** `SkinRepository` usa la skin generada; `SkinTokens.classicAmber` queda como alias temporal para no romper tests heredados.
+- [x] **T11 — Generador de skins.** Refactorizar `tool/skins/generate.dart` para iterar todas las skins del diseño; conservar el checksum de `lcd_classica` (`26d270cf…bc77aa`) y generar `SkinTokens.generatedDefault`.
+- [x] **T12 — Artefactos.** Emitir `design_tokens.dart`, `screens.g.dart`, `profiles.g.dart`, `images.g.dart`, `sounds.g.dart`; `dart format` sobre cada uno.
+- [x] **T13 — Manifiesto v2.** `version`, `channel`, `entries`, `assets`, `signature`. `definition: path`, LF canónico, checksum calculado sobre la definición estable.
+- [x] **T14 — Idempotencia.** Dos ejecuciones consecutivas sin diff; `git diff --exit-code` sobre artefactos generados.
+- [x] **T15 — Compatibilidad.** `SkinRepository` usa la skin generada; `SkinTokens.classicAmber` queda como alias temporal para no romper tests heredados.
 
 ### V3 — `SpecRenderer` y preview compartido (T16–T20)
 
-- [ ] **T16 — Renderer.** `lib/core/widgets/spec_renderer.dart` con la whitelist de nodos; sin `eval` ni `Function.apply`.
-- [ ] **T17 — Keys.** Preservar `calc.display`, `calc.key.*`, `calc.toggle.angle`, `skin.option.*` para que los tests widget heredados sigan pasando.
-- [ ] **T18 — Migración.** `calculator_page.dart` y el selector renderizan desde `ScreenSpec`; `calculator_keyboard.dart` y `seven_segment_display.dart` siguen consumiendo tokens.
-- [ ] **T19 — Tests.** `test/unit/design/spec_renderer_test.dart`: cada nodo, condición `when`, y rechazo de tipo desconocido.
-- [ ] **T20 — Goldens.** 9 goldens (3 pantallas × 3 breakpoints) con `--update-goldens` revisado en el PR.
+- [x] **T16 — Renderer.** `lib/core/widgets/spec_renderer.dart` con la whitelist de nodos; sin `eval` ni `Function.apply`.
+- [x] **T17 — Keys.** Preservar `calc.display`, `calc.key.*`, `calc.toggle.angle`, `skin.option.*` para que los tests widget heredados sigan pasando.
+- [x] **T18 — Migración.** `calculator_page.dart` y el selector renderizan desde `ScreenSpec`; `calculator_keyboard.dart` y `seven_segment_display.dart` siguen consumiendo tokens.
+- [x] **T19 — Tests.** `test/unit/design/spec_renderer_test.dart`: cada nodo, condición `when`, y rechazo de tipo desconocido.
+- [x] **T20 — Goldens.** 9 goldens (3 pantallas × 3 breakpoints) con `--update-goldens` revisado en el PR.
 
 ### V4 — Editor visual (T21–T28)
 
-- [ ] **T21 — Shell.** Entrypoint `tool/design/studio/main.dart` (ADR-0014; `flutter run -t tool/design/studio/main.dart`): paleta, canvas, capas, inspector, selector de breakpoint, botones Guardar/Validar/Compilar/Publicar.
-- [ ] **T22 — Drag & drop.** Arrastrar un nodo de la paleta al canvas crea un `ScreenSpec` válido; feedback visual inmediato.
-- [ ] **T23 — Move/resize.** Manillas, snapping y límites; `keyMinHeight` nunca baja de 48 dp.
-- [ ] **T24 — Capas.** Reordenar, ocultar y bloquear nodos; sincronizado con el árbol del spec.
-- [ ] **T25 — Inspector.** Campos generados desde `colorKeys`/`minValues` y propiedades del nodo; edición de fórmula con validación en vivo.
-- [ ] **T26 — Undo/redo.** Pila de snapshots del documento; atajos de teclado.
-- [ ] **T27 — Aplicar.** Adaptador → JSON → `validate.dart` → `compile.dart`; errores se muestran en el panel sin escribir archivos inválidos.
-- [ ] **T28 — Persistencia.** Guardar/Recargar con LF canónico; botón «Ver en preview» usa el mismo `SpecRenderer`.
+- [x] **T21 — Shell.** Entrypoint `tool/design/studio/main.dart` (ADR-0014; `flutter run -t tool/design/studio/main.dart`): paleta, canvas, capas, inspector, selector de breakpoint, botones Guardar/Validar/Compilar/Publicar.
+- [x] **T22 — Drag & drop.** Arrastrar un nodo de la paleta al canvas crea un `ScreenSpec` válido; feedback visual inmediato.
+- [x] **T23 — Move/resize.** Manillas, snapping y límites; `keyMinHeight` nunca baja de 48 dp.
+- [x] **T24 — Capas.** Reordenar, ocultar y bloquear nodos; sincronizado con el árbol del spec.
+- [x] **T25 — Inspector.** Campos generados desde `colorKeys`/`minValues` y propiedades del nodo; edición de fórmula con validación en vivo.
+- [x] **T26 — Undo/redo.** Pila de snapshots del documento; atajos de teclado.
+- [x] **T27 — Aplicar.** Adaptador → JSON → `validate.dart` → `compile.dart`; errores se muestran en el panel sin escribir archivos inválidos.
+- [x] **T28 — Persistencia.** Guardar/Recargar con LF canónico; botón «Ver en preview» usa el mismo `SpecRenderer`.
 
 ### V5 — Fórmulas declarativas (T29–T34)
 
